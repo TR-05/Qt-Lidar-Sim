@@ -61,9 +61,9 @@ int main(int argc, char* argv[]) {
         std::normal_distribution<double> noise(0.0, 0.4);
 
         Pose delta = {
-            true_pose.x - lastPose.x + noise(gen2)* std::min(0.15,viz->horizontal*0.5), 
-            true_pose.y -lastPose.y + noise(gen2)*std::min(0.15,viz->vertical*0.5), 
-            cur_theta - last_theta + noise(gen2)*std::min(0.15,viz->angular*0.5)
+            true_pose.x - lastPose.x + noise(gen2)*std::clamp(viz->angular*0.1,0.15,20.0), 
+            true_pose.y -lastPose.y + noise(gen2)*std::clamp(viz->angular*0.1,0.15,20.0), 
+            cur_theta - last_theta + noise(gen2)*std::clamp(viz->angular*0.1,0.15,20.0)
         };
 
         // Wrap angle
