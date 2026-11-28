@@ -36,25 +36,25 @@ const std::vector<Obstacle> WorldObstacles =
   {144-12, 0, 2, false},
   
   //Cups and Pins Diagonal  
-  {24, 144-24, 1, false},
-  {48, 144-48, 1, false},
-  {96, 48, 1, false},
-  {120, 24, 1, false},
+  {24, 144-24, 0.25, false},
+  {48, 144-48, 0.25, false},
+  {96, 48, 0.25, false},
+  {120, 24, 0.25, false},
 
   //Cups and Pins Diamond (Starting West and going CW) 
-  {48, 144/2, 1, false},
-  {144/2, 144-48, 1, false},
-  {144-48, 144/2, 1, false},
-  {144/2, 48, 1, false},
+  {48, 144/2, 0.25, false},
+  {144/2, 144-48, 0.25, false},
+  {144-48, 144/2, 0.25, false},
+  {144/2, 48, 0.25, false},
 
   //Middle Pin
-  {72, 72, 3, false},
+  {72, 72, 1, false},
 
   //Side Pins
-  {0, 48, 1, false},
-  {0, 144-48, 1, false},
-  {144, 48, 1, false},
-  {144, 144-48, 1, false},
+  {0, 48, 0.25, false},
+  {0, 144-48, 0.25, false},
+  {144, 48, 0.25, false},
+  {144, 144-48, 0.25, false},
 };
 
 struct Result {
