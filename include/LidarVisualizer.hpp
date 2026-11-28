@@ -10,9 +10,12 @@ class LidarVisualizer : public QWidget {
 public:
     explicit LidarVisualizer(QWidget* parent = nullptr);
     void updateFrame(const std::vector<Point>& scan, std::vector<Particle> particles, const std::vector<Obstacle>& obs, Pose est, Pose truth);
-    float poseX;
-    float poseY;
-    
+    float poseX = 72;
+    float poseY = 90;
+    const float angular = 0; //deg /s 
+    const float horizontal = 10; // inch/s 
+    const float vertical = 10;// inch/s
+
 
 protected:
     void paintEvent(QPaintEvent* event) override;
