@@ -27,11 +27,35 @@ struct Obstacle {
 };
 
 //x, y, radius, is moving 
-const std::vector<Obstacle> WorldObstacles = {{Config::RoomSize / 2, Config::RoomSize / 2, 3, false},
-                                              {24, 48, 1, false},
-                                              {24, Config::RoomSize - 48, 1, false},
-                                              {Config::RoomSize - 24, 48, 1, false},
-                                              {Config::RoomSize - 24, Config::RoomSize - 48, 1, false}};
+const std::vector<Obstacle> WorldObstacles = 
+{
+  //Loaders
+  {12, 144, 2, false},
+  {144-12, 144, 2, false},
+  {12, 0, 2, false},
+  {144-12, 0, 2, false},
+  
+  //Cups and Pins Diagonal  
+  {24, 144-24, 1, false},
+  {48, 144-48, 1, false},
+  {96, 48, 1, false},
+  {120, 24, 1, false},
+
+  //Cups and Pins Diamond (Starting West and going CW) 
+  {48, 144/2, 1, false},
+  {144/2, 144-48, 1, false},
+  {144-48, 144/2, 1, false},
+  {144/2, 48, 1, false},
+
+  //Middle Pin
+  {72, 72, 3, false},
+
+  //Side Pins
+  {0, 48, 1, false},
+  {0, 144-48, 1, false},
+  {144, 48, 1, false},
+  {144, 144-48, 1, false},
+};
 
 struct Result {
   float x, y, heading, confidence;
