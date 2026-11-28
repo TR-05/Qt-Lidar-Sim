@@ -60,7 +60,11 @@ int main(int argc, char* argv[]) {
         // 2. Calculate Delta in pure Cartesian
         std::normal_distribution<double> noise(0.0, 0.4);
 
-        Pose delta = {true_pose.x - lastPose.x + viz->horizontal*noise(gen2)*.15, viz->vertical*true_pose.y-lastPose.y + noise(gen2)*.15, cur_theta - last_theta + viz->angular*noise(gen2)*.15};
+        Pose delta = {
+            true_pose.x - lastPose.x + noise(gen2)* std::min(0.15,viz->horizontal*0.5), 
+            true_pose.y -lastPose.y + noise(gen2)*std::min(0.15,viz->vertical*0.5), 
+            cur_theta - last_theta + noise(gen2)*std::min(0.15,viz->angular*0.5)
+        };
 
         // Wrap angle
         if (!std::isnan(delta.theta)) {
