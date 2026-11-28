@@ -20,9 +20,6 @@ constexpr float LoopIntervalMs = 16.0f;
 }  // namespace Simulation
 
 int main(int argc, char* argv[]) {
-    float angular = 0; //deg /s 
-    float horizontal = 5; // inch/s 
-    float vertical = 5;// inch/s
     QApplication app(argc, argv);
     app.setStyle("Fusion");
 
@@ -37,36 +34,33 @@ int main(int argc, char* argv[]) {
     auto* viz = new LidarVisualizer();
     viz->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed); //Set to fixed at avoid robot shifting on fullscreen 
     layout->addWidget(viz);
-
+    
     // --- 2. Simulation State ---
     float currentTime = 0.0f;
     QTimer timer;
     MCL mcl_filter(25, 0.05);
     Pose lastPose;
-    // viz->poseX = 120; //inchs
-    // viz->poseY = 50;
     QObject::connect(&timer, &QTimer::timeout, [&]() {
         currentTime += Simulation::LoopIntervalMs / 1000.0f;
         
-
         //Update X and Y
-        double timeXOffset = cos(4*currentTime) * horizontal;
-        double timeYOffset = sin(4*currentTime) * vertical;
+        double timeXOffset = cos(4*currentTime) * viz->horizontal;
+        double timeYOffset = sin(4*currentTime) * viz->vertical;
 
         float truePoseX = std::clamp((viz->poseX+timeXOffset), 0.0 ,144.0);  
         float truePoseY = std::clamp((viz->poseY+timeYOffset), 0.0 ,144.0);  
         
         // Target Pose (Ground Truth)
-        true_pose = {truePoseX, truePoseY, currentTime * angular};
+        true_pose = {truePoseX, truePoseY, currentTime * viz->angular};
 
         double cur_theta = (90.0 - true_pose.theta) * Config::DegToRad; //Compass to standard degrees 
         double last_theta = (90.0 - lastPose.theta) * Config::DegToRad;
         
 
         // 2. Calculate Delta in pure Cartesian
-            std::normal_distribution<double> noise(0.0, 0.4);
+        std::normal_distribution<double> noise(0.0, 0.4);
 
-        Pose delta = {true_pose.x - lastPose.x + noise(gen2)*.15, true_pose.y-lastPose.y + noise(gen2)*.15, cur_theta - last_theta + noise(gen2)*.15};
+        Pose delta = {true_pose.x - lastPose.x + viz->horizontal*noise(gen2)*.15, viz->vertical*true_pose.y-lastPose.y + noise(gen2)*.15, cur_theta - last_theta + viz->angular*noise(gen2)*.15};
 
         // Wrap angle
         if (!std::isnan(delta.theta)) {
