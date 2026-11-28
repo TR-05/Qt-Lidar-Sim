@@ -51,10 +51,10 @@ const std::vector<Obstacle> WorldObstacles =
   {72, 72, 1, false},
 
   //Side Pins
-  {0, 48, 0.25, false},
-  {0, 144-48, 0.25, false},
-  {144, 48, 0.25, false},
-  {144, 144-48, 0.25, false},
+  {0+0.5, 48, 0.25, false},
+  {0+0.5, 144-48, 0.25, false},
+  {144-0.5, 48, 0.25, false},
+  {144-0.5, 144-48, 0.25, false},
 };
 
 struct Result {

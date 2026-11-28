@@ -11,10 +11,10 @@ public:
     explicit LidarVisualizer(QWidget* parent = nullptr);
     void updateFrame(const std::vector<Point>& scan, std::vector<Particle> particles, const std::vector<Obstacle>& obs, Pose est, Pose truth);
     float poseX = 72;
-    float poseY = 90;
-    const float angular = 0; //deg /s 
-    const float horizontal = 10; // inch/s 
-    const float vertical = 10;// inch/s
+    float poseY = 100;
+    const float angular = 25; //deg /s 
+    const float horizontal = 35; // inch/s 
+    const float vertical = 25;// inch/s
 
 
 protected:
