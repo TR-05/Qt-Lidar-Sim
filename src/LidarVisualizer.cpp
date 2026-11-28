@@ -52,7 +52,7 @@ void LidarVisualizer::paintEvent(QPaintEvent* event) {
         return QPointF(x, y);
     };
 
-    // 1. Draw Room (Fixed at top-left)
+    // 1. Draw Field (Fixed at top-left)
     p.setPen(QPen(QColor(60, 70, 90), 2));
     p.drawRect(margin, margin, Config::RoomSize * scale, Config::RoomSize * scale);  // --- 2. Draw Grid (24x24 cells) ---
     p.setPen(QPen(QColor(60, 70, 90, 100), 1));                                      // Lower alpha (100) for a subtle look
@@ -177,8 +177,6 @@ void LidarVisualizer::paintEvent(QPaintEvent* event) {
 
     // 5. Draw Robots
     auto pose = fromScreen(m_objectPos);
-    poseX = pose.x();
-    poseY = pose.y();
     drawRobot(p, toScreen(true_pose.x, true_pose.y), true_pose.theta, false, 20);
     drawRobot(p, toScreen(estPose.x, estPose.y), estPose.theta, true, 30);
 

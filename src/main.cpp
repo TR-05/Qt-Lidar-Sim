@@ -21,8 +21,8 @@ constexpr float LoopIntervalMs = 16.0f;
 
 int main(int argc, char* argv[]) {
     float angular = 0; //deg /s 
-    float horizontal = 0; // inch/s 
-    float vertical = 0;// inch/s
+    float horizontal = 5; // inch/s 
+    float vertical = 5;// inch/s
     QApplication app(argc, argv);
     app.setStyle("Fusion");
 
@@ -43,18 +43,22 @@ int main(int argc, char* argv[]) {
     QTimer timer;
     MCL mcl_filter(25, 0.05);
     Pose lastPose;
-    viz->poseX = 82; //inchs
-    viz->poseY = 82;
+    // viz->poseX = 120; //inchs
+    // viz->poseY = 50;
     QObject::connect(&timer, &QTimer::timeout, [&]() {
         currentTime += Simulation::LoopIntervalMs / 1000.0f;
+        
 
         //Update X and Y
-        viz->poseX = std::clamp((viz->poseX+(cos(currentTime) * horizontal)), 0.0 ,144.0); 
-        viz->poseY = std::clamp((viz->poseY+(sin(currentTime) * vertical)), 0.0 ,144.0);
+        double timeXOffset = cos(4*currentTime) * horizontal;
+        double timeYOffset = sin(4*currentTime) * vertical;
 
+        float truePoseX = std::clamp((viz->poseX+timeXOffset), 0.0 ,144.0);  
+        float truePoseY = std::clamp((viz->poseY+timeYOffset), 0.0 ,144.0);  
         
         // Target Pose (Ground Truth)
-        true_pose = {viz->poseX, viz->poseY, currentTime * angular};
+        true_pose = {truePoseX, truePoseY, currentTime * angular};
+
         double cur_theta = (90.0 - true_pose.theta) * Config::DegToRad; //Compass to standard degrees 
         double last_theta = (90.0 - lastPose.theta) * Config::DegToRad;
         
